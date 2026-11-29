@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>Student Registration — StudentHub</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+</head>
+<body>
+    <div class="auth-page">
+        <aside class="auth-brand-panel">
+            <div class="brand-logo">
+                <div class="brand-mark">SH</div>
+                <span>StudentHub</span>
+            </div>
+            <div class="brand-hero">
+                <h1>Student Portal Registration</h1>
+                <p>Create your student account to view available courses, submit enrollment requests, and receive campus announcements.</p>
+                <div class="brand-highlights">
+                    <div><span class="brand-dot"></span><span>Instant student profile creation</span></div>
+                    <div><span class="brand-dot"></span><span>Track enrollment approval status</span></div>
+                    <div><span class="brand-dot"></span><span>Strong password &amp; session security</span></div>
+                </div>
+            </div>
+            <div class="brand-footer">&copy; 2026 StudentHub Academic Systems</div>
+        </aside>
+
+        <main class="auth-form-panel">
+            <div class="auth-card">
+                <div class="auth-card-header">
+                    <h2>Create Student Account</h2>
+                    <p>Fill in your official student information</p>
+                </div>
+
+                {% if not supabase_ready %}
+                <div class="alert alert-warning">
+                    <strong>Setup Notice:</strong> Supabase credentials are not configured in <code>.env</code> yet.
+                </div>
+                {% endif %}
+
+                <div id="auth-alert" class="alert hidden"></div>
+
+                <form id="register-form" novalidate>
+                    <div class="form-group">
+                        <label for="student_number">Student Number</label>
+                        <input type="text" id="student_number" name="student_number" class="form-control" placeholder="e.g. 2026-0001" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="first_name">First Name</label>
+                            <input type="text" id="first_name" name="first_name" class="form-control" placeholder="Juan" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="last_name">Last Name</label>
+                            <input type="text" id="last_name" name="last_name" class="form-control" placeholder="Dela Cruz" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" class="form-control" placeholder="juan@university.edu" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="course_id">Course / Program</label>
+                            <select id="course_id" name="course_id" class="form-control">
+                                <option value="">-- Select Course (Optional) --</option>
+                                {% for c in courses %}
+                                <option value="{{ c.id }}">{{ c.course_code }} — {{ c.course_name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="year_level">Year Level</label>
+                            <select id="year_level" name="year_level" class="form-control" required>
+                                <option value="1">Year 1</option>
+                                <option value="2">Year 2</option>
+                                <option value="3">Year 3</option>
+                                <option value="4">Year 4</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="password" name="password" class="form-control" placeholder="Min 8 chars, upper, lower, number" required>
+                            <button type="button" class="password-toggle" data-target="password">Show</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirm_password">Confirm Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="confirm_password" name="confirm_password" class="form-control" placeholder="Re-enter password" required>
+                            <button type="button" class="password-toggle" data-target="confirm_password">Show</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="register-btn" class="btn btn-primary auth-submit">
+                        <span>Register Student Account</span>
+                    </button>
+                </form>
+
+                <div class="auth-footer">
+                    Already registered? <a href="{{ url_for('auth_pages.login_page') }}">Back to Sign In</a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+</body>
+</html>

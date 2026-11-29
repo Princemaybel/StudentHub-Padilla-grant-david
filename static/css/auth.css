@@ -1,0 +1,159 @@
+/* ==========================================================================
+   StudentHub — Authentication Pages Layout
+   ========================================================================== */
+
+.auth-page {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    background: var(--bg-page);
+}
+
+.auth-brand-panel {
+    background: linear-gradient(155deg, var(--navy-900) 0%, var(--navy-800) 55%, var(--navy-700) 100%);
+    color: #FFFFFF;
+    padding: 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+.auth-brand-panel::after {
+    content: "";
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212, 160, 23, 0.18), transparent 70%);
+    bottom: -90px;
+    right: -80px;
+    pointer-events: none;
+}
+
+.brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+.brand-mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--gold-500);
+    color: var(--navy-900);
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    font-size: 1.1rem;
+}
+
+.brand-hero {
+    max-width: 440px;
+}
+.brand-hero h1 {
+    font-size: 2.1rem;
+    line-height: 1.2;
+    margin-bottom: 14px;
+}
+.brand-hero p {
+    color: #CBD5E1;
+    font-size: 1rem;
+}
+.brand-highlights {
+    margin-top: 24px;
+    display: grid;
+    gap: 10px;
+    font-size: 0.92rem;
+    color: #E2E8F0;
+}
+.brand-highlights div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.brand-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold-400);
+    flex-shrink: 0;
+}
+.brand-footer {
+    font-size: 0.83rem;
+    color: #94A3B8;
+}
+
+.auth-form-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 24px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 34px 32px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-color);
+}
+.auth-card-header {
+    margin-bottom: 22px;
+}
+.auth-card-header h2 {
+    font-size: 1.5rem;
+    color: var(--navy-800);
+    margin-bottom: 4px;
+}
+.auth-card-header p {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+}
+
+.auth-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    font-size: 0.87rem;
+}
+.checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+.auth-submit {
+    width: 100%;
+    padding: 11px 16px;
+    font-size: 0.96rem;
+}
+.auth-footer {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+.auth-footer a {
+    font-weight: 600;
+}
+
+@media (max-width: 900px) {
+    .auth-page {
+        grid-template-columns: 1fr;
+    }
+    .auth-brand-panel {
+        padding: 26px 24px;
+    }
+    .brand-hero, .brand-footer {
+        display: none;
+    }
+}

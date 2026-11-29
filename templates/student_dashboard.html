@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>Student Portal — StudentHub</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body data-role="student">
+    <div id="toast-container" class="toast-container"></div>
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <div class="app-shell">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">
+                    <div class="sidebar-brand-mark">SH</div>
+                    <span>StudentHub</span>
+                </div>
+                <button id="sidebar-close" class="sidebar-close" aria-label="Close menu">&times;</button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-section="overview">Dashboard</button>
+                <button class="nav-item" data-section="profile">My Profile</button>
+                <button class="nav-item" data-section="courses">Available Courses</button>
+                <button class="nav-item" data-section="enrollments">My Enrollments</button>
+                <button class="nav-item" data-section="notifications">Notifications</button>
+                <button class="nav-item" data-section="settings">Settings</button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="role-pill">Student Portal</div>
+                <button id="logout-btn" class="btn btn-outline btn-sm" style="width:100%;">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Wrapper -->
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="menu-toggle" class="menu-toggle" aria-label="Open menu">&#9776;</button>
+                    <h1 id="page-title" class="page-title">Student Dashboard</h1>
+                </div>
+                <div class="topbar-user">
+                    <span id="topbar-user-name">{{ user.full_name }}</span>
+                    <div class="user-avatar">{{ user.full_name[0]|upper if user.full_name else 'S' }}</div>
+                </div>
+            </header>
+
+            <main class="content-area">
+                <!-- SECTION: OVERVIEW -->
+                <section id="section-overview" class="app-section">
+                    <div class="panel" style="border-left:4px solid var(--gold-500);">
+                        <div class="panel-body" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+                            <div>
+                                <h2 id="student-welcome" style="color:var(--navy-800);font-size:1.3rem;">Welcome, {{ user.full_name }}!</h2>
+                                <p id="student-subtitle" style="color:var(--text-muted);font-size:0.92rem;">Loading academic profile...</p>
+                            </div>
+                            <button class="btn btn-primary btn-sm" data-goto="courses">Browse Courses</button>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-label">Total Enrollments</div>
+                            <div id="st-stat-total" class="stat-value">0</div>
+                        </div>
+                        <div class="stat-card gold-accent">
+                            <div class="stat-label">Pending Requests</div>
+                            <div id="st-stat-pending" class="stat-value">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Approved Courses</div>
+                            <div id="st-stat-approved" class="stat-value">0</div>
+                        </div>
+                        <div class="stat-card gold-accent">
+                            <div class="stat-label">Unread Announcements</div>
+                            <div id="st-stat-unread" class="stat-value">0</div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="panel">
+                            <div class="panel-header">
+                                <span class="panel-title">Recent Enrollment Requests</span>
+                                <button class="btn btn-outline btn-sm" data-goto="enrollments">View All</button>
+                            </div>
+                            <div class="panel-body">
+                                <div id="student-recent-enrollments" class="feed-list"></div>
+                            </div>
+                        </div>
+
+                        <div class="panel">
+                            <div class="panel-header">
+                                <span class="panel-title">Recent Announcements</span>
+                                <button class="btn btn-outline btn-sm" data-goto="notifications">Notification Center</button>
+                            </div>
+                            <div class="panel-body">
+                                <div id="student-recent-notifications" class="feed-list"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: MY PROFILE -->
+                <section id="section-profile" class="app-section hidden">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <span class="panel-title">My Student Profile</span>
+                        </div>
+                        <div class="panel-body">
+                            <div id="student-profile-details" class="detail-grid" style="margin-bottom:22px;"></div>
+                            <hr style="border:none;border-top:1px solid var(--border-color);margin:18px 0;">
+                            <h4 style="color:var(--navy-800);margin-bottom:12px;">Update Personal Information</h4>
+                            <form id="student-profile-form" style="max-width:480px;">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="prof-first-name">First Name</label>
+                                        <input type="text" id="prof-first-name" class="form-control" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="prof-last-name">Last Name</label>
+                                        <input type="text" id="prof-last-name" class="form-control" required>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Save Profile</button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: AVAILABLE COURSES -->
+                <section id="section-courses" class="app-section hidden">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Available Courses</span>
+                        </div>
+                        <div class="panel-body">
+                            <div class="toolbar">
+                                <input type="text" id="course-search" class="form-control" placeholder="Search course code or name...">
+                                <select id="course-filter-dept" class="form-control">
+                                    <option value="">All Departments</option>
+                                </select>
+                            </div>
+                            <div id="courses-table-container"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: MY ENROLLMENTS -->
+                <section id="section-enrollments" class="app-section hidden">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <span class="panel-title">My Enrollments</span>
+                            <button id="btn-student-enroll" class="btn btn-primary btn-sm">+ Request Enrollment</button>
+                        </div>
+                        <div class="panel-body">
+                            <div class="toolbar">
+                                <select id="enrollment-filter-status" class="form-control">
+                                    <option value="">All Statuses</option>
+                                    <option value="Pending">Pending</option>
+                                    <option value="Approved">Approved</option>
+                                    <option value="Rejected">Rejected</option>
+                                    <option value="Cancelled">Cancelled</option>
+                                </select>
+                            </div>
+                            <div id="enrollments-table-container"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: NOTIFICATIONS -->
+                <section id="section-notifications" class="app-section hidden">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <span class="panel-title">Campus Announcements</span>
+                        </div>
+                        <div class="panel-body">
+                            <div id="notifications-container"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: SETTINGS -->
+                <section id="section-settings" class="app-section hidden">
+                    <div class="dashboard-grid">
+                        <div class="panel">
+                            <div class="panel-header">
+                                <span class="panel-title">Notification Preferences</span>
+                            </div>
+                            <div class="panel-body">
+                                <form id="student-settings-form">
+                                    <div class="form-group">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" id="pref-email-notif" checked>
+                                            <span>Receive email announcements</span>
+                                        </label>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" id="pref-inapp-notif" checked>
+                                            <span>Show in-app notifications</span>
+                                        </label>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Save Preferences</button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <div class="panel">
+                            <div class="panel-header">
+                                <span class="panel-title">Change Password</span>
+                            </div>
+                            <div class="panel-body">
+                                <form id="change-password-form">
+                                    <div class="form-group">
+                                        <label for="cp-current">Current Password</label>
+                                        <input type="password" id="cp-current" class="form-control" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="cp-new">New Password</label>
+                                        <input type="password" id="cp-new" class="form-control" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="cp-confirm">Confirm New Password</label>
+                                        <input type="password" id="cp-confirm" class="form-control" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-gold">Update Password</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Reusable Modal -->
+    <div id="app-modal-backdrop" class="modal-backdrop">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modal-title" class="modal-title">Modal</h3>
+                <button id="modal-close" class="modal-close" aria-label="Close">&times;</button>
+            </div>
+            <div id="modal-body" class="modal-body"></div>
+            <div id="modal-footer" class="modal-footer"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/courses.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/enrollments.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/notifications.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/student_portal.js') }}"></script>
+</body>
+</html>
